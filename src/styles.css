@@ -37,27 +37,37 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.17 0.025 268);
-  --foreground: oklch(0.97 0.005 260);
-  --card: oklch(0.20 0.025 268);
-  --card-foreground: oklch(0.97 0.005 260);
-  --popover: oklch(0.20 0.025 268);
-  --popover-foreground: oklch(0.97 0.005 260);
-  --primary: oklch(0.68 0.14 258);
-  --primary-foreground: oklch(0.15 0.02 265);
-  --secondary: oklch(0.24 0.022 268);
-  --secondary-foreground: oklch(0.95 0.005 260);
-  --muted: oklch(0.24 0.022 268);
-  --muted-foreground: oklch(0.70 0.015 265);
-  --accent: oklch(0.26 0.03 265);
-  --accent-foreground: oklch(0.96 0.005 260);
+  --radius: 0.5rem;
+  --powder-pink: oklch(0.7518 0.0701 44.95);
+  --clay-rose: oklch(0.5644 0.1029 25.45);
+  --golden-sage: oklch(0.6058 0.0962 97.19);
+  --oxblood: oklch(0.3485 0.1023 29.02);
+  --smoked-moss: oklch(0.3996 0.0542 98.56);
+  --graph-powder-rgb: 213, 161, 138;
+  --graph-clay-rgb: 170, 92, 86;
+  --graph-sage-rgb: 146, 130, 56;
+  --graph-oxblood-rgb: 101, 31, 24;
+  --graph-moss-rgb: 79, 72, 36;
+  --background: oklch(0.17 0.0053 67.46);
+  --foreground: oklch(0.9397 0.0153 61.34);
+  --card: oklch(0.205 0.009 63);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0.009 63);
+  --popover-foreground: var(--foreground);
+  --primary: var(--powder-pink);
+  --primary-foreground: var(--background);
+  --secondary: color-mix(in oklab, var(--smoked-moss) 34%, var(--background));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in oklab, var(--smoked-moss) 30%, var(--background));
+  --muted-foreground: oklch(0.76 0.022 58);
+  --accent: color-mix(in oklab, var(--clay-rose) 25%, var(--background));
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.6 0.19 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.32 0.02 265 / 0.55);
-  --input: oklch(0.32 0.02 265 / 0.55);
-  --ring: oklch(0.68 0.14 258);
-  --subtle: oklch(0.24 0.025 268 / 0.6);
+  --border: color-mix(in oklab, var(--golden-sage) 24%, var(--background));
+  --input: color-mix(in oklab, var(--golden-sage) 34%, var(--background));
+  --ring: var(--powder-pink);
+  --subtle: color-mix(in oklab, var(--oxblood) 28%, var(--background));
 }
 
 @layer base {
@@ -66,7 +76,7 @@
   }
   html {
     scroll-behavior: smooth;
-    background-color: #050816;
+    background-color: var(--background);
   }
   body {
     /* transparent so the fixed animated background (behind content) is visible */
@@ -80,6 +90,183 @@
   ::selection {
     background: color-mix(in oklab, var(--primary) 20%, transparent);
   }
+}
+
+.portfolio-hero {
+  isolation: isolate;
+}
+
+.portfolio-hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 100%;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--golden-sage) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--golden-sage) 14%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+  mask-image: linear-gradient(180deg, black 0%, transparent 92%);
+  pointer-events: none;
+}
+
+.portfolio-portrait {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--card);
+  background-image:
+    linear-gradient(142deg, color-mix(in oklab, var(--clay-rose) 30%, transparent), transparent 50%),
+    linear-gradient(320deg, color-mix(in oklab, var(--golden-sage) 20%, transparent), transparent 48%);
+}
+
+.portfolio-portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: 9%;
+  border: 1px solid color-mix(in oklab, var(--powder-pink) 24%, transparent);
+  content: "";
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 76% 100%, 0 100%);
+}
+
+.portfolio-portrait::after {
+  position: absolute;
+  z-index: -1;
+  top: 16%;
+  right: 12%;
+  width: 24%;
+  height: 36%;
+  border-top: 1px solid color-mix(in oklab, var(--golden-sage) 54%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--golden-sage) 54%, transparent);
+  content: "";
+}
+
+.portfolio-project-card,
+.portfolio-research-card,
+.portfolio-credential-card {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--card) 88%, var(--oxblood));
+}
+
+.portfolio-project-card::before,
+.portfolio-research-card::before,
+.portfolio-credential-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--powder-pink), var(--golden-sage) 66%, transparent);
+  content: "";
+  opacity: 0.82;
+}
+
+.portfolio-stat {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--card) 88%, var(--clay-rose)), var(--card));
+}
+
+.credential-mark {
+  background: linear-gradient(145deg, var(--oxblood), color-mix(in oklab, var(--smoked-moss) 40%, var(--background)));
+  color: var(--powder-pink);
+}
+
+.credential-mark-large {
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--oxblood) 26%, transparent);
+}
+
+.credential-mark-label {
+  color: var(--golden-sage);
+}
+
+.portfolio-dialog-top {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--clay-rose) 14%, var(--background)), var(--background));
+}
+
+.contact-panel {
+  border-color: color-mix(in oklab, var(--powder-pink) 30%, transparent);
+  background: linear-gradient(112deg, var(--oxblood), color-mix(in oklab, var(--clay-rose) 64%, var(--oxblood)));
+}
+
+.contact-primary {
+  background-color: var(--powder-pink);
+  color: var(--background);
+}
+
+.contact-primary:hover {
+  background-color: color-mix(in oklab, var(--powder-pink) 88%, white);
+}
+
+.contact-secondary {
+  border-color: color-mix(in oklab, var(--powder-pink) 36%, transparent);
+  background-color: color-mix(in oklab, var(--oxblood) 72%, transparent);
+  color: var(--foreground);
+}
+
+.ab-base-wash {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--smoked-moss) 12%, var(--background)) 0%, var(--background) 72%);
+}
+
+.ab-ribbon {
+  position: absolute;
+  display: block;
+  width: 125vw;
+  height: 54vh;
+  filter: blur(70px);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  clip-path: polygon(0 30%, 100% 0, 100% 68%, 0 100%);
+}
+
+.ab-ribbon-1 {
+  top: -12%;
+  left: -24%;
+  background: linear-gradient(108deg, transparent 7%, color-mix(in oklab, var(--clay-rose) 10%, transparent) 39%, color-mix(in oklab, var(--powder-pink) 5%, transparent) 58%, transparent 82%);
+  animation: ab-drift-1 34s ease-in-out infinite alternate;
+}
+
+.ab-ribbon-2 {
+  right: -25%;
+  bottom: -24%;
+  background: linear-gradient(110deg, transparent 9%, color-mix(in oklab, var(--golden-sage) 9%, transparent) 42%, color-mix(in oklab, var(--smoked-moss) 7%, transparent) 60%, transparent 84%);
+  animation: ab-drift-2 39s ease-in-out infinite alternate;
+}
+
+.ab-ribbon-3 {
+  top: 34%;
+  left: 18%;
+  height: 34vh;
+  background: linear-gradient(104deg, transparent 15%, color-mix(in oklab, var(--oxblood) 8%, transparent) 48%, color-mix(in oklab, var(--clay-rose) 5%, transparent) 66%, transparent 90%);
+  animation: ab-drift-3 37s ease-in-out infinite alternate;
+}
+
+.ab-grid-overlay {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--golden-sage) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--golden-sage) 7%, transparent) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(90% 70% at 50% 30%, black 0%, transparent 78%);
+}
+
+.ab-sheen {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 2%, transparent) 0%, transparent 30%, color-mix(in oklab, var(--background) 68%, transparent) 100%);
+  backdrop-filter: blur(0.5px);
+}
+
+@keyframes ab-drift-1 {
+  0% { transform: translate3d(0, 0, 0) rotate(-5deg); opacity: 0.7; }
+  100% { transform: translate3d(4vw, 3vh, 0) rotate(-1deg); opacity: 1; }
+}
+
+@keyframes ab-drift-2 {
+  0% { transform: translate3d(0, 0, 0) rotate(-3deg); opacity: 0.8; }
+  100% { transform: translate3d(-5vw, -2vh, 0) rotate(2deg); opacity: 0.6; }
+}
+
+@keyframes ab-drift-3 {
+  0% { transform: translate3d(-2vw, 2vh, 0) rotate(-2deg); opacity: 0.5; }
+  100% { transform: translate3d(3vw, -3vh, 0) rotate(2deg); opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-ribbon { animation: none; }
 }
 
 @keyframes fade-up {

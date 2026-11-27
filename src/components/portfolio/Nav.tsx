@@ -29,7 +29,7 @@ export function Nav() {
     >
       <nav className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
         <a href="#top" className="text-sm font-medium tracking-tight">
-          Dheetchanya<span className="text-muted-foreground"> Mohan</span>
+          Dheetchanya<span className="text-primary"> Mohan</span>
         </a>
         <div className="hidden md:flex items-center gap-7">
           {links.map((l) => (
@@ -45,7 +45,7 @@ export function Nav() {
         <a
           href="/resume.pdf"
           download
-          className="text-sm font-medium rounded-full bg-foreground text-background px-4 py-1.5 hover:bg-foreground/90 transition-colors"
+          className="text-sm font-medium rounded-full bg-primary text-primary-foreground px-4 py-1.5 hover:bg-primary/90 transition-colors"
         >
           Resume
         </a>

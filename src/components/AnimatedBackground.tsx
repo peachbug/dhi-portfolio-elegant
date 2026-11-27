@@ -16,12 +16,11 @@ type Edge = { a: number; b: number; len: number };
 
 type Pulse = { edge: number; t: number; speed: number; dir: 1 | -1; life: number };
 
-// Muted, desaturated accents — indigo, violet, teal, cyan.
-const TONES = [
-  "120, 134, 214", // muted indigo
-  "138, 116, 196", // deep violet
-  "96, 168, 176", // teal
-  "108, 176, 196", // soft cyan
+const TONE_VARIABLES = [
+  "--graph-powder-rgb",
+  "--graph-clay-rgb",
+  "--graph-sage-rgb",
+  "--graph-moss-rgb",
 ];
 
 /**
@@ -39,6 +38,11 @@ export default function AnimatedBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
+
+    const palette = getComputedStyle(document.documentElement);
+    const tones = TONE_VARIABLES.map((name) => palette.getPropertyValue(name).trim());
+    const graphPowder = palette.getPropertyValue("--graph-powder-rgb").trim();
+    const graphMoss = palette.getPropertyValue("--graph-moss-rgb").trim();
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -68,7 +72,7 @@ export default function AnimatedBackground() {
           vy: (Math.random() - 0.5) * 0.035 * (0.35 + depth),
           size: 1.4 + depth * 2.6,
           depth,
-          tone: Math.floor(Math.random() * TONES.length),
+          tone: Math.floor(Math.random() * tones.length),
           phase: Math.random() * Math.PI * 2,
           activation: 0,
         };
@@ -181,7 +185,7 @@ export default function AnimatedBackground() {
         if (d > linkDist) continue;
         const depth = (a.depth + b.depth) * 0.5;
         const alpha = (1 - d / linkDist) * (0.035 + depth * 0.045);
-        ctx.strokeStyle = `rgba(132, 150, 196, ${alpha})`;
+        ctx.strokeStyle = `rgba(${graphMoss}, ${alpha})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -219,8 +223,8 @@ export default function AnimatedBackground() {
         const bx = from.x + (to.x - from.x) * Math.max(0, ease - trail);
         const by = from.y + (to.y - from.y) * Math.max(0, ease - trail);
         const grad = ctx.createLinearGradient(bx, by, px, py);
-        grad.addColorStop(0, "rgba(120, 176, 196, 0)");
-        grad.addColorStop(1, `rgba(140, 190, 205, ${0.28 * fade})`);
+        grad.addColorStop(0, `rgba(${graphPowder}, 0)`);
+        grad.addColorStop(1, `rgba(${graphPowder}, ${0.28 * fade})`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.1;
         ctx.beginPath();
@@ -249,7 +253,7 @@ export default function AnimatedBackground() {
 
         const breathe = 0.28 + 0.14 * Math.sin(n.phase * 2.1);
         const a = Math.min(0.72, breathe + n.activation * 0.5);
-        const tone = TONES[n.tone];
+        const tone = tones[n.tone] ?? tones[0] ?? "0, 0, 0";
         const x = n.x + ox;
         const y = n.y + oy;
         const s = n.size * (1 + n.activation * 0.25);
@@ -293,89 +297,24 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      style={{ backgroundColor: "#050816" }}
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
     >
       {/* Layer 1 — base wash */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(130% 100% at 50% -10%, #0B0E1A 0%, #090B14 45%, #050816 100%)",
-        }}
-      />
+      <div className="ab-base-wash absolute inset-0" />
 
-      {/* Layer 2 — slow aurora color fields */}
-      <div className="absolute inset-0">
-        <span className="ab-aurora ab-aurora-1" />
-        <span className="ab-aurora ab-aurora-2" />
-        <span className="ab-aurora ab-aurora-3" />
+      {/* Layer 2 — broad, slow-moving color ribbons */}
+      <div className="absolute inset-0 overflow-hidden">
+        <span className="ab-ribbon ab-ribbon-1" />
+        <span className="ab-ribbon ab-ribbon-2" />
+        <span className="ab-ribbon ab-ribbon-3" />
       </div>
 
       {/* Layer 3 — computational graph */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Layer 4 — glass sheen + faint grid, tightens the whole field */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(140,160,200,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(140,160,200,0.028) 1px, transparent 1px)",
-          backgroundSize: "76px 76px",
-          maskImage: "radial-gradient(90% 70% at 50% 30%, #000 0%, transparent 78%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 backdrop-blur-[0.5px]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.014) 0%, rgba(255,255,255,0) 30%, rgba(5,8,22,0.35) 100%)",
-        }}
-      />
-
-      <style>{`
-        .ab-aurora {
-          position: absolute;
-          display: block;
-          border-radius: 9999px;
-          filter: blur(110px);
-          will-change: transform, opacity;
-          transform: translateZ(0);
-        }
-        .ab-aurora-1 {
-          width: 62vw; height: 46vw; min-width: 460px; min-height: 340px;
-          top: -16%; left: -12%;
-          background: radial-gradient(circle, rgba(78,92,168,0.13) 0%, rgba(78,92,168,0) 70%);
-          animation: ab-drift-1 46s ease-in-out infinite alternate;
-        }
-        .ab-aurora-2 {
-          width: 66vw; height: 52vw; min-width: 480px; min-height: 380px;
-          bottom: -22%; right: -14%;
-          background: radial-gradient(circle, rgba(112,92,160,0.11) 0%, rgba(112,92,160,0) 70%);
-          animation: ab-drift-2 58s ease-in-out infinite alternate;
-        }
-        .ab-aurora-3 {
-          width: 48vw; height: 40vw; min-width: 360px; min-height: 300px;
-          top: 38%; left: 44%;
-          background: radial-gradient(circle, rgba(58,132,142,0.09) 0%, rgba(58,132,142,0) 70%);
-          animation: ab-drift-3 52s ease-in-out infinite alternate;
-        }
-        @keyframes ab-drift-1 {
-          0%   { transform: translate3d(0,0,0) scale(1); opacity: 0.85; }
-          100% { transform: translate3d(5vw, 4vh, 0) scale(1.14); opacity: 0.55; }
-        }
-        @keyframes ab-drift-2 {
-          0%   { transform: translate3d(0,0,0) scale(1.06); opacity: 0.7; }
-          100% { transform: translate3d(-6vw, -3vh, 0) scale(0.94); opacity: 1; }
-        }
-        @keyframes ab-drift-3 {
-          0%   { transform: translate3d(-3vw,2vh,0) scale(0.94); opacity: 0.5; }
-          100% { transform: translate3d(3vw, -5vh, 0) scale(1.16); opacity: 0.9; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ab-aurora { animation: none; }
-        }
-      `}</style>
+      {/* Layer 4 — technical grid and soft foreground wash */}
+      <div className="ab-grid-overlay absolute inset-0" />
+      <div className="ab-sheen absolute inset-0" />
     </div>
   );
 }

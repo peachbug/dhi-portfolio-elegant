@@ -33,6 +33,22 @@ import {
 
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Dheetchanya Mohan | AI, ML & Software Engineering" },
+      {
+        name: "description",
+        content: "Explore Dheetchanya Mohan's work in machine learning, software engineering, and research at VIT Chennai.",
+      },
+      { property: "og:title", content: "Dheetchanya Mohan | AI, ML & Software Engineering" },
+      {
+        property: "og:description",
+        content: "Machine learning, software engineering, and research by Dheetchanya Mohan.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Portfolio,
 });
 
@@ -173,8 +189,8 @@ function Portfolio() {
       <Nav />
 
       {/* HERO */}
-      <section className="relative pt-40 pb-28 px-6">
-        <div className="mx-auto max-w-6xl">
+      <section className="portfolio-hero relative pt-40 pb-28 px-6">
+        <div className="relative z-10 mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-16 items-center">
             <div>
               <Reveal>
@@ -186,7 +202,7 @@ function Portfolio() {
               <Reveal delay={80}>
                 <h1 className="mt-6 font-display text-6xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-balance">
                   Dheetchanya<br />
-                  <span className="italic text-muted-foreground">Mohan</span>
+                  <span className="italic text-primary">Mohan</span>
                 </h1>
               </Reveal>
               <Reveal delay={160}>
@@ -207,7 +223,7 @@ function Portfolio() {
                 <div className="mt-10 flex flex-wrap items-center gap-3">
                   <a
                     href="#work"
-                    className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:bg-foreground/90 transition-all"
+                    className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:bg-primary/90 transition-all"
                   >
                     View what I'm building
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -226,12 +242,12 @@ function Portfolio() {
 
             <Reveal delay={200}>
               <div className="relative">
-                <div className="aspect-[4/5] w-full rounded-3xl bg-gradient-to-b from-subtle to-accent border border-border overflow-hidden">
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">
+                <div className="portfolio-portrait aspect-[4/5] w-full rounded-lg border border-border overflow-hidden">
+                  <div className="relative z-10 w-full h-full flex items-center justify-center text-muted-foreground text-sm">
                     Profile photo
                   </div>
                 </div>
-                <div className="absolute -bottom-4 -left-4 rounded-2xl bg-background border border-border shadow-sm px-4 py-3 text-xs">
+                <div className="absolute -bottom-4 -left-4 rounded-lg bg-card border border-border shadow-sm px-4 py-3 text-xs">
                   <div className="flex items-center gap-2">
                     <MapPin className="h-3.5 w-3.5 text-primary" />
                     <span>Chennai, India</span>
@@ -242,9 +258,9 @@ function Portfolio() {
           </div>
 
           {/* Stats */}
-          <div className="mt-24 grid grid-cols-2 md:grid-cols-5 gap-px rounded-2xl overflow-hidden border border-border bg-border">
+          <div className="mt-24 grid grid-cols-2 md:grid-cols-5 gap-px rounded-lg overflow-hidden border border-border bg-border">
             {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 60} className="bg-background/70 backdrop-blur-md p-6">
+              <Reveal key={s.label} delay={i * 60} className="portfolio-stat bg-background/70 backdrop-blur-md p-6">
                 <div className="font-display text-4xl md:text-5xl tracking-tight">
                   {s.static ? (
                     s.static
@@ -297,7 +313,7 @@ function Portfolio() {
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={i * 60}>
-              <article className="group h-full rounded-2xl border border-border bg-card p-8 transition-all duration-300 hover:border-foreground/20 hover:shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 flex flex-col">
+              <article className="portfolio-project-card group h-full rounded-lg border border-border p-8 transition-all duration-300 hover:border-primary/50 hover:-translate-y-0.5 flex flex-col">
                 <div className="flex items-start justify-between gap-4">
                   <span className="text-[11px] font-mono uppercase tracking-wider rounded-full border border-border bg-subtle px-2.5 py-1 text-muted-foreground">
                     {p.status}
@@ -383,7 +399,7 @@ function Portfolio() {
         <div className="grid md:grid-cols-2 gap-6">
           {research.map((r, i) => (
             <Reveal key={r.title} delay={i * 60}>
-              <div className="h-full rounded-2xl border border-border bg-card p-8 flex flex-col">
+              <div className="portfolio-research-card h-full rounded-lg border border-border p-8 flex flex-col">
                 <div className="flex items-start justify-between gap-4">
                   <div className="h-10 w-10 rounded-lg bg-subtle border border-border flex items-center justify-center shrink-0">
                     <BookOpen className="h-4 w-4 text-primary" />
@@ -421,18 +437,18 @@ function Portfolio() {
           <button
             type="button"
             onClick={() => setCertOpen(true)}
-            className="group w-full text-left rounded-2xl border border-border bg-card p-8 transition-all duration-300 hover:border-foreground/20 hover:shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)] hover:-translate-y-0.5"
+            className="portfolio-credential-card group w-full text-left rounded-lg border border-border bg-card p-8 transition-all duration-300 hover:border-primary/50 hover:-translate-y-0.5"
           >
             <div className="flex items-start gap-6">
-              <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[#232F3E] to-[#131A22] flex items-center justify-center shrink-0 shadow-sm">
+              <div className="credential-mark h-20 w-20 rounded-lg flex items-center justify-center shrink-0 shadow-sm">
                 <div className="text-center leading-tight">
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-[#FF9900]">
+                  <div className="credential-mark-label text-[9px] font-mono uppercase tracking-widest">
                     AWS
                   </div>
-                  <div className="text-[8px] font-mono uppercase tracking-wider text-white/80 mt-0.5">
+                  <div className="text-[8px] font-mono uppercase tracking-wider text-foreground/80 mt-0.5">
                     Certified
                   </div>
-                  <ShieldCheck className="h-4 w-4 text-[#FF9900] mx-auto mt-1" />
+                  <ShieldCheck className="h-4 w-4 text-primary mx-auto mt-1" />
                 </div>
               </div>
               <div className="flex-1 min-w-0">
@@ -459,18 +475,18 @@ function Portfolio() {
 
         <Dialog open={certOpen} onOpenChange={setCertOpen}>
           <DialogContent className="sm:max-w-lg p-0 overflow-hidden">
-            <div className="bg-gradient-to-b from-subtle to-background border-b border-border px-6 pt-8 pb-6">
+            <div className="portfolio-dialog-top border-b border-border px-6 pt-8 pb-6">
               <DialogHeader>
-                <div className="mx-auto mb-4 h-28 w-28 rounded-2xl bg-gradient-to-br from-[#232F3E] to-[#131A22] flex items-center justify-center shadow-md ring-1 ring-black/5">
+                <div className="credential-mark credential-mark-large mx-auto mb-4 h-28 w-28 rounded-lg flex items-center justify-center ring-1 ring-border">
                   <div className="text-center leading-tight">
-                    <div className="text-[11px] font-mono uppercase tracking-widest text-[#FF9900]">
+                    <div className="credential-mark-label text-[11px] font-mono uppercase tracking-widest">
                       AWS
                     </div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-white/80 mt-1">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-foreground/80 mt-1">
                       Certified
                     </div>
-                    <ShieldCheck className="h-6 w-6 text-[#FF9900] mx-auto mt-1.5" />
-                    <div className="text-[8px] font-mono uppercase tracking-wider text-white/70 mt-1">
+                    <ShieldCheck className="h-6 w-6 text-primary mx-auto mt-1.5" />
+                    <div className="text-[8px] font-mono uppercase tracking-wider text-foreground/70 mt-1">
                       ML Engineer
                     </div>
                   </div>
@@ -512,7 +528,7 @@ function Portfolio() {
               <div className="flex flex-wrap gap-2 pt-2">
                 <a
                   href="#"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:bg-foreground/90 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:bg-primary/90 transition-colors"
                 >
                   <ShieldCheck className="h-4 w-4" /> Verify Credential
                 </a>
@@ -559,7 +575,7 @@ function Portfolio() {
         <ul className="max-w-2xl space-y-3">
           {currentlyItems.map((item, i) => (
             <Reveal key={item} delay={i * 60} as="li">
-              <div className="flex items-start gap-3 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-foreground/20">
+              <div className="flex items-start gap-3 rounded-lg border border-border bg-card px-5 py-4 transition-colors hover:border-primary/40">
                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-primary shrink-0" />
                 <span className="text-[15px] leading-relaxed">{item}</span>
               </div>
@@ -572,7 +588,7 @@ function Portfolio() {
       <section id="contact" className="px-6 py-32 border-t border-border">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="rounded-3xl border border-border bg-subtle p-12 md:p-20 text-center">
+            <div className="contact-panel rounded-lg border p-12 md:p-20 text-center">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
                 <Sparkles className="h-3.5 w-3.5" /> 08 — Contact
 
@@ -588,25 +604,25 @@ function Portfolio() {
               <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="mailto:hello@example.com"
-                  className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:bg-foreground/90 transition-all"
+                    className="contact-primary group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all"
                 >
                   <Mail className="h-4 w-4" /> Email
                 </a>
                 <a
                   href="#"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 backdrop-blur-md px-5 py-2.5 text-sm font-medium hover:bg-background/60 transition-all"
+                  className="contact-secondary inline-flex items-center gap-2 rounded-full border backdrop-blur-md px-5 py-2.5 text-sm font-medium transition-all hover:bg-background/60"
                 >
                   <Linkedin className="h-4 w-4" /> LinkedIn
                 </a>
                 <a
                   href="#"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 backdrop-blur-md px-5 py-2.5 text-sm font-medium hover:bg-background/60 transition-all"
+                  className="contact-secondary inline-flex items-center gap-2 rounded-full border backdrop-blur-md px-5 py-2.5 text-sm font-medium transition-all hover:bg-background/60"
                 >
                   <Github className="h-4 w-4" /> GitHub
                 </a>
                 <a
                   href="#"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 backdrop-blur-md px-5 py-2.5 text-sm font-medium hover:bg-background/60 transition-all"
+                  className="contact-secondary inline-flex items-center gap-2 rounded-full border backdrop-blur-md px-5 py-2.5 text-sm font-medium transition-all hover:bg-background/60"
                 >
                   <FileText className="h-4 w-4" /> Resume
                 </a>
